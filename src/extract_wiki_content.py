@@ -2,6 +2,12 @@ import requests
 import time
 import mwparserfromhell
 
+#do all
+def extract_data(url):
+    pages = fetch_all_page_names(url)
+    pages = clean_all_pages(pages)
+    return pages
+
 #fetch all pages
 def fetch_all_page_names(url):
     params = {
@@ -50,12 +56,12 @@ def clean_all_pages(text):
         cleaned_pages.append(cleaned)
     return cleaned_pages
 
-url = "https://stardewvalleywiki.com/mediawiki/api.php"
-sdvpages = fetch_all_page_names(url)
-sdvpages = clean_all_pages(sdvpages)
+# url = "https://stardewvalleywiki.com/mediawiki/api.php"
+# sdvpages = fetch_all_page_names(url)
+# sdvpages = clean_all_pages(sdvpages)
 
-svdpages_str = ('\n'.join(''.join(elems) for elems in sdvpages))
+# svdpages_str = ('\n'.join(''.join(elems) for elems in sdvpages))
 
 
-with open("stardewtest2.txt", "w", encoding="utf-8") as f:
-    f.write(svdpages_str)
+# with open("stardewtest2.txt", "w", encoding="utf-8") as f:
+#     f.write(svdpages_str)
