@@ -1,8 +1,8 @@
 import requests
 import time
+import mwparserfromhell
 
 #fetch all pages
-
 def fetch_all_page_names(url):
     params = {
     "action": "query",
@@ -25,7 +25,7 @@ def fetch_all_page_names(url):
         for page in response["query"]["pages"].values():
             title = page["title"]
             content = page["revisions"][0]["slots"]["main"]["*"]
-            all_pages.append((title, content))
+            all_pages.append(content)
 
         #signifies there is more data to extract
         if "continue" in response:
@@ -37,4 +37,25 @@ def fetch_all_page_names(url):
         
     return all_pages
 
+#clean raw wikitext
+def clean_content(text):
+    code = mwparserfromhell.parse(text)
+    return code.strip_code()
 
+#clean all pages
+def clean_all_pages(text):
+    cleaned_pages = []
+    for page in text:
+        cleaned = clean_content(page)
+        cleaned_pages.append(cleaned)
+    return cleaned_pages
+
+url = "https://stardewvalleywiki.com/mediawiki/api.php"
+sdvpages = fetch_all_page_names(url)
+sdvpages = clean_all_pages(sdvpages)
+
+svdpages_str = ('\n'.join(''.join(elems) for elems in sdvpages))
+
+
+with open("stardewtest2.txt", "w", encoding="utf-8") as f:
+    f.write(svdpages_str)
