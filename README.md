@@ -22,3 +22,14 @@
     ```
 
     Please note that you must have Ollama running in the background while you have the app running. If you are facing issues where the LLM response is taking more than 30 seconds to respond, please restart the app and Ollama.
+
+## Example questions
+# Stardew Valley
+1) How many days does it take for a parsnip to grow?
+2) How can I catch the lava eel?
+3) When can I grow and harvest corn?
+
+# Coral Island
+1) What can I use an axe for?
+2) Who is Connor?
+3) What is stamina fruit?
