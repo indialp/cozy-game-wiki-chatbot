@@ -11,15 +11,18 @@
     conda create --name chatbotenv --file requirements.txt
     ```
 
-4) Have Ollama running in the background. In a terminal with your environment active, run the following to download the necessary models from Ollama on your local. You will need 2 GB of space for the LLM and 670 MB for the embedding model.
+4) Run the Justfile to handle setup:
+    ```bash
+    just
     ```
-    ollama pull llama3.2:3b
-    ollama pull mxbai-embed-large
+    The Justfile will create a Python virtual environment, install dependencies, pull the required Ollama model, and verify that Ollama is running.
+    If you want to use a different Ollama model, edit the `MODEL` variable in the Justfile (line 11). Once the Justfile completes, launch the app with:
+    ```bash
+    just launch
     ```
-5) In the terminal with your environment active, Ollama running in the background, and you are in the directory with "chatbot_page.py", run the following in the terminal to launch the app in your browser:
-    ```
-    streamlit run chatbot_page.py
-    ```
+
+
+
 
     Please note that you must have Ollama running in the background while you have the app running. If you are facing issues where the LLM response is taking more than 30 seconds to respond, please restart the app and Ollama.
 
